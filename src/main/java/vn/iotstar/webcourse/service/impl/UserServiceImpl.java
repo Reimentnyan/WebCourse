@@ -10,6 +10,11 @@ public class UserServiceImpl implements UserService {
     UserDao userDao = new UserDaoImpl();
 
     @Override
+    public void update(User user) {
+        userDao.update(user);
+    }
+
+    @Override
     public User login(String username, String password) {
         User user = userDao.get(username);
         if (user != null && password.equals(user.getPassWord())) {

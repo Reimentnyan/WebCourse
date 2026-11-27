@@ -5,6 +5,23 @@ import vn.iotstar.webcourse.dao.UserDao;
 import vn.iotstar.webcourse.model.User;
 
 public class UserDaoImpl implements UserDao {
+    @Override
+    public void update(User user) {
+        EntityManager em = emf.createEntityManager();
+        EntityTransaction tx = em.getTransaction();
+        try {
+            tx.begin();
+            em.merge(user);
+            tx.commit();
+        } catch (Exception e) {
+            if (tx.isActive()) {
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            em.close();
+        }
+    }
     private EntityManagerFactory emf = Persistence.createEntityManagerFactory("Testing");
 
     @Override

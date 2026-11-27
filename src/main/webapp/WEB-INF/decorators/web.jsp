@@ -13,6 +13,7 @@
     <div class="container">
         <a class="navbar-brand" href="${pageContext.request.contextPath}/">WebCourse</a>
         <div class="navbar-nav ms-auto">
+            <a class="nav-link" href="${pageContext.request.contextPath}/profile">Hồ sơ</a>
             <a class="nav-link" href="${pageContext.request.contextPath}/login">Đăng nhập</a>
             <a class="nav-link" href="${pageContext.request.contextPath}/register">Đăng ký</a>
             <a class="nav-link" href="${pageContext.request.contextPath}/upload-video">Tải video</a>
